@@ -1181,6 +1181,17 @@ class ProviderContext(ManifestContext):
                 return ret_val
         else:
             # Handle trying to load a result that was never stored
+                        if not self.provider.execute:
+                fire_event(
+                    JinjaLogWarning(
+                        msg=(
+                            f"dbt is not currently running in execute mode. "
+                            f"The result of '{name}' will be None. "
+                            f"Wrap your code in an `if execute` block to avoid this warning. "
+                            f"https://docs.getdbt.com/reference/dbt-jinja-functions/execute"
+                        )
+                    )
+                )
             return None
 
     @contextmember()
